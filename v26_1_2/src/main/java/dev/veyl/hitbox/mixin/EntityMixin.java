@@ -11,7 +11,6 @@ public abstract class EntityMixin {
     private void veylHitbox$expandTargetingMargin(CallbackInfoReturnable<Float> cir) {
         if (!HitboxConfig.isEnabled()) return;
         Entity entity = (Entity) (Object) this;
-        if (!HitboxConfig.affects(entity)) return;
-        cir.setReturnValue(Math.min(2.0F, cir.getReturnValue() + HitboxConfig.getExtraMargin()));
+        if (HitboxConfig.affects(entity)) cir.setReturnValue(Math.min(2.0F, cir.getReturnValue() + HitboxConfig.getExtraMargin()));
     }
 }
