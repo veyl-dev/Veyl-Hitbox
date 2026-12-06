@@ -1,6 +1,6 @@
 package dev.veyl.hitbox;
-import net.minecraft.entity.Entity;
-import net.minecraft.entity.player.Player;
+import net.minecraft.world.entity.Entity;
+import net.minecraft.world.entity.player.Player;
 import java.io.IOException;
 import java.nio.file.Files;
 import java.nio.file.Path;
