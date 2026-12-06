@@ -1,53 +1,32 @@
 package dev.veyl.hitbox;
-
-import net.minecraft.world.entity.Entity;
-import net.minecraft.world.entity.player.Player;
+import net.minecraft.entity.Entity;
+import net.minecraft.entity.player.Player;
 import java.io.IOException;
 import java.nio.file.Files;
 import java.nio.file.Path;
-
 public final class HitboxConfig {
     private static final Path FILE = Path.of("config", "veyl-hitbox.properties");
-    private static boolean enabled = true;
-    private static boolean playersOnly = true;
+    private static boolean enabled = true, playersOnly = true;
     private static float extraMargin = 0.15F;
-
     private HitboxConfig() {}
-
     public static void load() {
         try {
             Files.createDirectories(FILE.getParent());
             if (!Files.exists(FILE)) { save(); return; }
             for (String line : Files.readAllLines(FILE)) {
-                String[] parts = line.split("=", 2);
-                if (parts.length != 2) continue;
-                String key = parts[0].trim();
-                String value = parts[1].trim();
-                if (key.equals("enabled")) enabled = Boolean.parseBoolean(value);
-                if (key.equals("players_only")) playersOnly = Boolean.parseBoolean(value);
-                if (key.equals("extra_margin")) {
-                    try { extraMargin = Math.max(0.0F, Math.min(0.5F, Float.parseFloat(value))); }
-                    catch (NumberFormatException ignored) { extraMargin = 0.15F; }
-                }
+                String[] p = line.split("=", 2); if (p.length != 2) continue;
+                String k = p[0].trim(), v = p[1].trim();
+                if (k.equals("enabled")) enabled = Boolean.parseBoolean(v);
+                if (k.equals("players_only")) playersOnly = Boolean.parseBoolean(v);
+                if (k.equals("extra_margin")) try { extraMargin = Math.max(0F, Math.min(0.5F, Float.parseFloat(v))); } catch (NumberFormatException ignored) { extraMargin = 0.15F; }
             }
-        } catch (IOException exception) {
-            System.err.println("[Veyl-Hitbox] Could not load config: " + exception.getMessage());
-        }
+        } catch (IOException e) { System.err.println("[Veyl-Hitbox] Config load failed: " + e.getMessage()); }
     }
-
     public static void save() {
-        try {
-            Files.createDirectories(FILE.getParent());
-            Files.writeString(FILE, "# Client-side targeting margin\n"
-                    + "enabled=" + enabled + "\n"
-                    + "players_only=" + playersOnly + "\n"
-                    + "extra_margin=" + extraMargin + "\n");
-        } catch (IOException exception) {
-            System.err.println("[Veyl-Hitbox] Could not save config: " + exception.getMessage());
-        }
+        try { Files.createDirectories(FILE.getParent()); Files.writeString(FILE, "# Client-side targeting margin\nenabled=" + enabled + "\nplayers_only=" + playersOnly + "\nextra_margin=" + extraMargin + "\n"); }
+        catch (IOException e) { System.err.println("[Veyl-Hitbox] Config save failed: " + e.getMessage()); }
     }
-
     public static boolean isEnabled() { return enabled; }
     public static float getExtraMargin() { return extraMargin; }
-    public static boolean affects(Entity entity) { return !playersOnly || entity instanceof Player; }
+    public static boolean affects(Entity e) { return !playersOnly || e instanceof Player; }
 }
