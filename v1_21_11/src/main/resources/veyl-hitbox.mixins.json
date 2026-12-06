@@ -1,6 +1,7 @@
 {
   "required": true,
   "package": "dev.veyl.hitbox.mixin",
+  "refmap": "veyl-hitbox-refmap.json",
   "compatibilityLevel": "JAVA_21",
   "client": ["EntityMixin"],
   "injectors": { "defaultRequire": 1 }
