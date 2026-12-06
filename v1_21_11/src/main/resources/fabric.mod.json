@@ -1,0 +1,18 @@
+{
+  "schemaVersion": 1,
+  "id": "veyl_hitbox",
+  "version": "${version}",
+  "name": "Veyl-Hitbox",
+  "description": "A lightweight client-side mod with a configurable, slightly expanded entity targeting margin.",
+  "authors": ["veyl-dev"],
+  "license": "MIT",
+  "environment": "client",
+  "entrypoints": { "client": ["dev.veyl.hitbox.VeylHitboxClient"] },
+  "mixins": ["veyl-hitbox.mixins.json"],
+  "depends": {
+    "fabricloader": ">=0.18.5",
+    "minecraft": "=1.21.11",
+    "java": ">=21",
+    "fabric-api": ">=0.141.6+1.21.11"
+  }
+}
