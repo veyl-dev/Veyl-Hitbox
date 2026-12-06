@@ -4,8 +4,14 @@ on:
     branches: [main, "feature/**"]
   pull_request:
   workflow_dispatch:
+
+concurrency:
+  group: veyl-hitbox-${{ github.ref }}
+  cancel-in-progress: true
+
 permissions:
   contents: read
+
 jobs:
   build:
     name: Build ${{ matrix.minecraft }}
