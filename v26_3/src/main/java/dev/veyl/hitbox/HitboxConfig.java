@@ -7,7 +7,7 @@ import java.nio.file.Path;
 public final class HitboxConfig {
     private static final Path FILE = Path.of("config", "veyl-hitbox.properties");
     private static boolean enabled = true, playersOnly = true;
-    private static float extraMargin = 0.15F;
+    private static float extraMargin = 1.0F;
     private HitboxConfig() {}
     public static void load() {
         try {
@@ -18,7 +18,7 @@ public final class HitboxConfig {
                 String k = p[0].trim(), v = p[1].trim();
                 if (k.equals("enabled")) enabled = Boolean.parseBoolean(v);
                 if (k.equals("players_only")) playersOnly = Boolean.parseBoolean(v);
-                if (k.equals("extra_margin")) try { extraMargin = Math.max(0F, Math.min(0.5F, Float.parseFloat(v))); } catch (NumberFormatException ignored) { extraMargin = 0.15F; }
+                if (k.equals("extra_margin")) try { float configured = Float.parseFloat(v); extraMargin = configured == 0.15F ? 1.0F : Math.max(0F, Math.min(1.5F, configured)); } catch (NumberFormatException ignored) { extraMargin = 1.0F; }
             }
         } catch (IOException e) { System.err.println("[Veyl-Hitbox] Config load failed: " + e.getMessage()); }
     }
