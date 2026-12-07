@@ -1,6 +1,6 @@
 # Veyl-Hitbox
 
-A lightweight, client-side Fabric mod that slightly expands entity targeting margins.
+A lightweight, client-side Fabric mod that substantially expands entity targeting margins.
 
 ## Supported Minecraft versions
 
@@ -18,7 +18,7 @@ After the first launch, edit `.minecraft/config/veyl-hitbox.properties`:
 
 - `enabled=true` turns the expansion on or off.
 - `players_only=true` applies it only to player entities.
-- `extra_margin=0.15` adds 0.15 blocks to the entity targeting margin. Allowed range: 0.0–0.5.
+- `extra_margin=1.0` adds 1.0 block to the client-side entity targeting margin by default. Allowed range: 0.0–1.5. Existing untouched default configs are automatically upgraded from 0.15 to 1.0; custom values are preserved.
 
 Restart Minecraft after changing the file.
 
