@@ -17,13 +17,10 @@ public abstract class EntityMixin {
     @Inject(method = "getBoundingBox", at = @At("RETURN"), cancellable = true)
     private void veylHitbox$expandBoundingBox(CallbackInfoReturnable<AABB> cir) {
         if (!HitboxConfig.isEnabled()) return;
-
         Entity entity = (Entity) (Object) this;
         if (!HitboxConfig.affects(entity)) return;
-
         float margin = HitboxConfig.getExtraMargin();
         if (margin <= 0.0F) return;
-
         cir.setReturnValue(cir.getReturnValue().inflate(margin, margin, margin));
     }
 }
