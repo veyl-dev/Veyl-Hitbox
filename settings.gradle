@@ -1,0 +1,9 @@
+pluginManagement {
+    repositories {
+        maven { url = "https://maven.fabricmc.net/" }
+        gradlePluginPortal()
+        mavenCentral()
+    }
+}
+rootProject.name = "Veyl-Hitbox"
+include("v1_21_11", "v26_1", "v26_1_2", "v26_2", "v26_3")
