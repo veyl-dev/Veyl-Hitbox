@@ -27,7 +27,7 @@ public final class HitboxConfig {
     public static void save() {
         try {
             Files.createDirectories(FILE.getParent());
-            Files.writeString(FILE, "# Client-side targeting margin\nenabled=" + enabled + "\nplayers_only=" + playersOnly + "\nextra_margin=" + extraMargin + "\n");
+            Files.writeString(FILE, "# Client-side entity bounding-box expansion\nenabled=" + enabled + "\nplayers_only=" + playersOnly + "\nextra_margin=" + extraMargin + "\n");
         } catch (IOException e) { System.err.println("[Veyl-Hitbox] Config save failed: " + e.getMessage()); }
     }
     public static boolean isEnabled() { return enabled; }
