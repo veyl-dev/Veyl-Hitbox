@@ -38,7 +38,7 @@ public final class HitboxConfig {
     public static void save() {
         try {
             Files.createDirectories(FILE.getParent());
-            Files.writeString(FILE, "# Client-side targeting margin\n"
+            Files.writeString(FILE, "# Client-side entity bounding-box expansion\n"
                     + "enabled=" + enabled + "\n"
                     + "players_only=" + playersOnly + "\n"
                     + "extra_margin=" + extraMargin + "\n");
